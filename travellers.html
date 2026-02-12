@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Enter traveller details to complete your travel insurance purchase.">
+    <title>Traveller Details - Travel Insurance</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F223D', // Deep Navy
+                        secondary: '#F5A623', // Bright Yellow/Orange
+                        'secondary-hover': '#E0961F',
+                        'gray-custom': '#FAFAFA',
+                        'border-gray': '#E5E7EB',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-primary text-white py-4 shadow sticky top-0 z-50">
+        <div class="container mx-auto px-4 flex justify-between items-center relative">
+            <a href="plans.html"
+                class="flex items-center text-xs font-bold uppercase tracking-wide hover:text-gray-300 absolute left-4 md:static">
+                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                        d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                </svg>
+                Back
+            </a>
+
+            <div
+                class="flex-grow flex justify-center md:absolute md:inset-0 md:flex md:justify-center md:items-center pointer-events-none">
+                <div class="pointer-events-auto">
+                    <!-- Logo D Shape + Text -->
+                    <div class="flex items-center gap-2">
+                        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M16 2C8.26801 2 2 8.26801 2 16C2 23.732 8.26801 30 16 30C23.732 30 30 23.732 30 16C30 8.26801 23.732 2 16 2Z"
+                                fill="white" />
+                            <path d="M11 10V22L20 16L11 10Z" fill="#0F223D" />
+                        </svg>
+                        <span class="font-bold text-xl tracking-tight hidden md:inline">logoipsum</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="w-16 hidden md:block"></div>
+        </div>
+    </header>
+
+    <!-- Stepper -->
+    <div class="bg-white border-b py-8 hidden md:block">
+        <div class="container mx-auto px-4 max-w-5xl">
+            <div
+                class="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-slate-300">
+                <div class="flex flex-col items-center text-primary relative">
+                    <div
+                        class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center mb-2 z-10 ring-4 ring-white">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7">
+                            </path>
+                        </svg>
+                    </div>
+                    <span>Get Quote</span>
+                </div>
+                <div class="h-0.5 flex-1 bg-primary -mt-6 mx-2"></div>
+
+                <div class="flex flex-col items-center text-primary relative">
+                    <div
+                        class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center mb-2 z-10 ring-4 ring-white">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7">
+                            </path>
+                        </svg>
+                    </div>
+                    <span>Plan Option</span>
+                </div>
+                <div class="h-0.5 flex-1 bg-primary -mt-6 mx-2"></div>
+
+                <div class="flex flex-col items-center text-primary relative">
+                    <div
+                        class="w-6 h-6 rounded-full bg-white border-2 border-primary text-primary flex items-center justify-center mb-2 z-10 ring-4 ring-white">
+                        <div class="w-2 h-2 bg-primary rounded-full"></div>
+                    </div>
+                    <span>Travellers</span>
+                </div>
+                <div class="h-0.5 flex-1 bg-gray-200 -mt-6 mx-2"></div>
+
+                <div class="flex flex-col items-center relative">
+                    <div
+                        class="w-6 h-6 rounded-full bg-gray-200 flex items-center justify-center mb-2 z-10 ring-4 ring-white">
+                    </div>
+                    <span>Payment</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="flex-grow container mx-auto px-4 py-8 max-w-6xl">
+        <div class="flex flex-col lg:flex-row gap-8 lg:gap-12">
+
+            <!-- Left: Form -->
+            <div class="lg:w-2/3 space-y-6">
+
+                <div class="flex items-center justify-between border-b border-gray-200 pb-4 mb-6">
+                    <h2 class="text-2xl font-bold text-primary">Traveller Details</h2>
+                    <span class="text-xs text-slate-500 uppercase tracking-wide">Secure Checkout</span>
+                </div>
+
+                <!-- Primary Traveller -->
+                <div class="bg-white rounded shadow-sm border border-gray-200 p-6 md:p-8">
+                    <h3 class="text-sm font-bold text-primary mb-6 uppercase tracking-wider flex items-center gap-2">
+                        <div
+                            class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center text-xs">
+                            1</div>
+                        Primary Traveller
+                    </h3>
+
+                    <div class="grid md:grid-cols-12 gap-6 mb-6">
+                        <div class="md:col-span-4">
+                            <label
+                                class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">Title</label>
+                            <div class="relative">
+                                <select
+                                    class="w-full border border-gray-300 rounded px-4 py-3 text-sm bg-white focus:ring-1 focus:ring-secondary focus:border-secondary outline-none appearance-none font-medium">
+                                    <option>Mr</option>
+                                    <option>Mrs</option>
+                                    <option>Ms</option>
+                                    <option>Dr</option>
+                                </select>
+                                <div
+                                    class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-500">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="md:col-span-8">
+                            <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">Date
+                                of Birth</label>
+                            <input type="date"
+                                class="w-full border border-gray-300 rounded px-4 py-3 text-sm focus:ring-1 focus:ring-secondary focus:border-secondary outline-none font-medium text-slate-700 bg-white placeholder-slate-400">
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label
+                                class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">First
+                                Name</label>
+                            <input type="text" placeholder="e.g. John"
+                                class="w-full border border-gray-300 rounded px-4 py-3 text-sm focus:ring-1 focus:ring-secondary focus:border-secondary outline-none font-medium placeholder-slate-400">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">Last
+                                Name</label>
+                            <input type="text" placeholder="e.g. Doe"
+                                class="w-full border border-gray-300 rounded px-4 py-3 text-sm focus:ring-1 focus:ring-secondary focus:border-secondary outline-none font-medium placeholder-slate-400">
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">Email
+                            Address</label>
+                        <input type="email" placeholder="john.doe@example.com"
+                            class="w-full border border-gray-300 rounded px-4 py-3 text-sm focus:ring-1 focus:ring-secondary focus:border-secondary outline-none font-medium placeholder-slate-400">
+                        <p class="text-[10px] text-slate-400 mt-1 italic">We'll send your policy documents here.</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">Phone
+                            Number</label>
+                        <input type="tel" placeholder="+1 234 567 8900"
+                            class="w-full border border-gray-300 rounded px-4 py-3 text-sm focus:ring-1 focus:ring-secondary focus:border-secondary outline-none font-medium placeholder-slate-400">
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="flex justify-between items-center pt-6">
+                    <a href="plans.html"
+                        class="text-slate-500 hover:text-primary font-bold text-xs uppercase tracking-wider flex items-center group transition-colors">
+                        <svg class="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7">
+                            </path>
+                        </svg>
+                        Back to Plans
+                    </a>
+                    <button
+                        class="bg-secondary hover:bg-secondary-hover text-white font-extrabold py-4 px-10 rounded shadow-lg transform active:scale-[0.98] transition-all text-xs uppercase tracking-widest">
+                        Continue to Payment
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right: Order Summary -->
+            <div class="lg:w-1/3">
+                <div class="sticky top-24">
+                    <div class="bg-white rounded shadow-lg border border-gray-200 overflow-hidden">
+                        <div class="bg-primary p-5 text-white flex justify-between items-center">
+                            <h3 class="font-bold text-sm uppercase tracking-wider">Your Summary</h3>
+                            <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                            </svg>
+                        </div>
+                        <div class="p-6">
+                            <!-- Plan Info -->
+                            <div
+                                class="flex items-start justify-between mb-6 pb-6 border-b border-gray-100 border-dashed">
+                                <div>
+                                    <span
+                                        class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Selected
+                                        Plan</span>
+                                    <h4 class="font-bold text-primary text-lg">Voyager Plus</h4>
+                                    <a href="plans.html"
+                                        class="text-[10px] text-secondary underline hover:no-underline mt-1 block">Change
+                                        Plan</a>
+                                </div>
+                                <div class="text-right">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-white">
+                                        <svg width="20" height="20" viewBox="0 0 32 32" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M11 10V22L20 16L11 10Z" fill="white" />
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Trip Details -->
+                            <div class="space-y-4 text-sm mb-6 pb-6 border-b border-gray-100 border-dashed">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-slate-500 text-xs">Destination</span>
+                                    <span class="font-bold text-primary text-xs text-right">Australia</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-slate-500 text-xs">Dates</span>
+                                    <span class="font-bold text-primary text-xs text-right">04/11/25 - 13/11/25</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-slate-500 text-xs">Travellers</span>
+                                    <span class="font-bold text-primary text-xs text-right">1 Adult (23)</span>
+                                </div>
+                                <div class="flex justify-between items-center pt-2">
+                                    <span class="text-slate-500 text-xs">Duration</span>
+                                    <span class="font-bold text-primary text-xs text-right">10 Days</span>
+                                </div>
+                            </div>
+
+                            <!-- Total -->
+                            <div class="flex justify-between items-end">
+                                <span class="font-bold text-slate-700 text-sm">Total to Pay</span>
+                                <span class="text-3xl font-extrabold text-secondary tracking-tight">$41<span
+                                        class="text-xl">.34</span></span>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 px-6 py-4 border-t border-gray-100">
+                            <p class="text-[10px] text-slate-400 text-center leading-relaxed">Prices include applicable
+                                taxes. By continuing, you agree to our <a href="#"
+                                    class="underline hover:text-primary">Terms</a>.</p>
+                        </div>
+                    </div>
+
+                    <!-- Trust Badge Mockup -->
+                    <div class="mt-6 flex justify-center grayscale opacity-60">
+                        <div class="flex gap-4">
+                            <!-- Simple CSS representations of credit cards/secure icons -->
+                            <div class="h-6 w-10 bg-slate-300 rounded"></div>
+                            <div class="h-6 w-10 bg-slate-300 rounded"></div>
+                            <div class="h-6 w-10 bg-slate-300 rounded"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-slate-400 py-6 text-center text-[10px] mt-auto border-t border-slate-800">
+        <div class="container mx-auto">
+            <p>&copy; 2025 Logo Ipsum. All Rights Reserved. <span class="mx-2">|</span> <a href="#"
+                    class="hover:text-white">Privacy Policy</a> <span class="mx-2">|</span> <a href="#"
+                    class="hover:text-white">Terms & Conditions</a></p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
